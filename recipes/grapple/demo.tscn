@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://recipes/grapple/demo.gd" id="script"]
+[ext_resource type="PackedScene" path="res://recipes/grapple/grapple_hook.tscn" id="hook"]
+[ext_resource type="Script" path="res://recipes/grapple/grapple_target.gd" id="target"]
+[ext_resource type="PackedScene" path="res://shared/demo_level.tscn" id="level"]
+[ext_resource type="PackedScene" uid="uid://oxyumaw1iadk" path="res://recipes/third_person_movement/third_person_character.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://recipes/orbit_camera/orbit_camera.tscn" id="orbit_camera"]
+[ext_resource type="PackedScene" uid="uid://cq1is8bcp5mri" path="res://recipes/pause_menu/pause_menu.tscn" id="pause_menu"]
+
+[sub_resource type="BoxShape3D" id="crate_shape"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="BoxMesh" id="crate_mesh"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="crate_material"]
+albedo_color = Color(0.6, 0.4, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="anchor_mesh"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="anchor_material"]
+albedo_color = Color(1, 0.85, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.1, 1)
+
+[node name="Demo" type="Node3D"]
+script = ExtResource("script")
+
+[node name="DemoLevel" parent="." instance=ExtResource("level")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="GrappleHook" parent="Player" instance=ExtResource("hook")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="OrbitCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("orbit_camera")]
+target = NodePath("../Player")
+target_offset = Vector3(0, 1.2, 0)
+
+[node name="Crates" type="Node3D" parent="."]
+
+[node name="Crate1" type="RigidBody3D" parent="Crates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.4, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate1"]
+shape = SubResource("crate_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Crates/Crate1"]
+mesh = SubResource("crate_mesh")
+surface_material_override/0 = SubResource("crate_material")
+
+[node name="GrappleTarget" type="Node3D" parent="Crates/Crate1"]
+script = ExtResource("target")
+
+[node name="Crate2" type="RigidBody3D" parent="Crates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate2"]
+shape = SubResource("crate_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Crates/Crate2"]
+mesh = SubResource("crate_mesh")
+surface_material_override/0 = SubResource("crate_material")
+
+[node name="GrappleTarget" type="Node3D" parent="Crates/Crate2"]
+script = ExtResource("target")
+
+[node name="Crate3" type="RigidBody3D" parent="Crates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.4, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crates/Crate3"]
+shape = SubResource("crate_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Crates/Crate3"]
+mesh = SubResource("crate_mesh")
+surface_material_override/0 = SubResource("crate_material")
+
+[node name="GrappleTarget" type="Node3D" parent="Crates/Crate3"]
+script = ExtResource("target")
+
+[node name="Anchors" type="Node3D" parent="."]
+
+[node name="Anchor1" type="Node3D" parent="Anchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 13, -8)
+script = ExtResource("target")
+pull = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Anchors/Anchor1"]
+mesh = SubResource("anchor_mesh")
+surface_material_override/0 = SubResource("anchor_material")
+
+[node name="Anchor2" type="Node3D" parent="Anchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 13, -8)
+script = ExtResource("target")
+pull = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="Anchors/Anchor2"]
+mesh = SubResource("anchor_mesh")
+surface_material_override/0 = SubResource("anchor_material")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" type="Label" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -14.0
+offset_right = 8.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 20
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 32.0
+offset_top = 32.0
+text = "Aim at a crate and press G (or the top face button) to pull it to you.
+Look up at a yellow anchor above a pillar and press G to be pulled up there. Press again to let go."
+
+[node name="Status" type="Label" parent="UI"]
+unique_name_in_owner = true
+offset_left = 32.0
+offset_top = 96.0
+theme_override_font_sizes/font_size = 20
+text = "Nothing in reach."
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]

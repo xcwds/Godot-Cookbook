@@ -18,7 +18,7 @@ flowchart LR
     projectile --> object_pool
 ```
 
-The other recipes depend on nothing: `first_person_movement`, `camera_shot`, `free_camera`, `moving_platform`, `checkpoint`, `interaction`, `inventory`, `pause_menu`, `settings_menu`, `save_load` and `scene_transition`.
+The other recipes depend on nothing: `first_person_movement`, `grapple`, `camera_shot`, `free_camera`, `moving_platform`, `checkpoint`, `interaction`, `inventory`, `pause_menu`, `settings_menu`, `save_load` and `scene_transition`.
 
 Everything else recipes do for each other goes through the conventions below, which are looked up by name at run time. A recipe that offers one works without the recipe that uses it, and the other way round.
 
@@ -30,6 +30,7 @@ Everything else recipes do for each other goes through the conventions below, wh
 | Method `teleport(transform)` | `ThirdPersonCharacter`, `FirstPersonCharacter` | `Respawner` (`checkpoint`), `SaveTransform` (`save_load`) | Puts the character somewhere new and lets it clean up: stop, leave a dash, face the transform's direction, reset interpolation. A body without the method is only moved. |
 | Group `player` | Your player node. No recipe adds it; the demos do. | `ChaseEnemy`, when its `target` is not set (`target_group`) | Who the enemy chases. |
 | Group `lock_on_targets` | `LockOnTarget` | `LockOn` | What can be locked onto. |
+| Group `grapple_targets` | `GrappleTarget` | `GrappleHook` | What the hook can latch onto. |
 | Group `respawners` | `Respawner` | `Checkpoint` | Finds the respawner of the body that walked in. |
 | `OrbitCamera.snap_to_target()` | `orbit_camera` | Your code, after teleporting what the camera follows, for example from `Respawner.respawned` | The camera jumps instead of easing across the level. |
 
@@ -39,7 +40,7 @@ Everything else recipes do for each other goes through the conventions below, wh
 
 | Layer | Name | On it | Looked at by |
 |---|---|---|---|
-| 1 | `world` | Level geometry, moving platforms | Characters and enemies (collision), the orbit camera's spring arm, projectiles, line-of-sight checks in `lock_on` and `chase_enemy` |
+| 1 | `world` | Level geometry, moving platforms | Characters and enemies (collision), the orbit camera's spring arm, projectiles, line-of-sight checks in `lock_on`, `chase_enemy` and `grapple` |
 | 2 | `player` | Both characters | Checkpoints, pickups |
 | 3 | `interactable` | `Interactable` areas | `Interactor` |
 | 4 | `hurtbox` | `Hurtbox` areas | `Hitbox` areas |
@@ -77,6 +78,7 @@ Every demo shows one recipe, and several borrow others to do it. They are the pl
 | `lock_on` | Third-person character and orbit camera, with lock-on on top. |
 | `aim_camera` | Orbit camera and aim camera on a simple walker from `shared/`. |
 | `moving_platform` | Third-person character and orbit camera, riding platforms. |
+| `grapple` | Third-person character and orbit camera, with a hook under the character, rigid-body crates and anchors. |
 | `camera_shot` | Third-person character and orbit camera. The demo stops both on `input_locked` and restarts them on `input_unlocked`. |
 | `free_camera` | Third-person character, orbit camera and pause menu. The demo hands the controls to the free camera in spectator mode and back afterwards. |
 
