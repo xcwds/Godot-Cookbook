@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://recipes/grapple/grapple_hook.gd" id="script"]
+
+[sub_resource type="CylinderMesh" id="rope_mesh"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 1.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="rope_material"]
+albedo_color = Color(0.25, 0.2, 0.15, 1)
+
+[node name="GrappleHook" type="Node3D" node_paths=PackedStringArray("rope")]
+script = ExtResource("script")
+rope = NodePath("Rope")
+
+[node name="Rope" type="MeshInstance3D" parent="."]
+mesh = SubResource("rope_mesh")
+surface_material_override/0 = SubResource("rope_material")

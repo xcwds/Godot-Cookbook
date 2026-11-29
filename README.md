@@ -9,6 +9,7 @@ Starter recipes for 3D game development in Godot 4. Each recipe is a small folde
 | Recipe | What it is |
 |---|---|
 | [first_person_movement](recipes/first_person_movement/) | First-person character: look, walk, sprint, crouch and jump. |
+| [grapple](recipes/grapple/) | Grappling hook that pulls objects to the player or the player to an anchor. |
 | [third_person_movement](recipes/third_person_movement/) | Character that runs, jumps, dashes, wall slides and wall jumps. |
 
 ### Cameras
